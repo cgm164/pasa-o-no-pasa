@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>¿Pasa o no pasa? · El juego del contraste</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <link rel="stylesheet" href="piezas/portada.css" />
+    <link rel="stylesheet" href="piezas/ronda.css" />
+    <link rel="stylesheet" href="piezas/marcador.css" />
+    <link rel="stylesheet" href="piezas/final.css" />
+  </head>
+  <body>
+    <main class="juego">
+      <!-- Pantalla 1 · Escuadra 1 -->
+      <section id="portada" class="pantalla" aria-labelledby="titulo-portada"></section>
+
+      <!-- Pantalla 2 · Escuadras 2 y 3 -->
+      <section id="partida" class="pantalla" aria-label="Partida" hidden>
+        <div id="marcador"></div>
+        <div id="ronda"></div>
+      </section>
+
+      <!-- Pantalla 3 · Escuadra 4 -->
+      <section id="final" class="pantalla" aria-labelledby="titulo-final" hidden></section>
+    </main>
+
+    <!-- Región para avisar al lector de pantalla. Úsala con Juego.anunciar("texto"). -->
+    <p id="anuncios" class="solo-lector" aria-live="polite"></p>
+
+    <!-- El motor del juego va primero. No lo toques: es de todo el equipo. -->
+    <script src="juego.js"></script>
+    <!-- Una pieza por escuadra. Cada escuadra solo toca su archivo .js y su .css. -->
+    <script src="piezas/portada.js"></script>
+    <script src="piezas/ronda.js"></script>
+    <script src="piezas/marcador.js"></script>
+    <script src="piezas/final.js"></script>
+    <script>
+      Juego.arrancar();
+    </script>
+  </body>
+</html>
